@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# 2. FUNÇÃO AUXILIAR DE SEGURANÇA (Evita que o app quebre se o arquivo de secrets não existir)
+# 2. FUNÇÃO AUXILIAR DE SEGURANÇA (Evita quebra caso alguma chave não exista no secrets)
 def obter_secret(chave, valor_padrao="Não cadastrado"):
     try:
         return st.secrets.get(chave, valor_padrao)
@@ -27,18 +27,19 @@ def exibir_credenciais(chave_user, chave_pass, titulo="🔑 Credenciais de Acess
         st.write("**Senha:**")
         st.code(obter_secret(chave_pass, "senha_padrao"), language="text")
 
-# 4. DESENHA O TOPO DA LOGCARE
-desenhar_header(cor_da_empresa="#069782", caminho_logo="logo.png")
-
-# 5. MENSAGEM DE AUTONOMIA
-st.info(
-    "👋 **Olá, gestores!** Este portal foi criado para que você tenha total autonomia. "
-    "Aqui você encontra os links diretos, locais de funcionamento e os responsáveis "
-    "de cada sistema da nossa operação, sem a necessidade de acionar a equipe fora do horário."
+# 4. DESENHA O TOPO DA LOGCARE (Com a barra institucional + identidade visual)
+desenhar_header(cor_primaria="#069782", cor_escura="#046355", caminho_logo="logo.png")
+# 5. MENSAGEM DE AUTONOMIA (Alinhada com a cor verde da Logcare)
+st.markdown(
+    """
+    <div class="banner-boas-vindas">
+        👋 <strong>Olá, gestores!</strong> Este portal foi criado para garantir total autonomia operacional. 
+        Aqui você encontra os links diretos, ambientes de funcionamento, responsáveis e credenciais 
+        de cada sistema da <strong>Logcare Logística</strong>, sem necessidade de acionar a equipe fora do horário.
+    </div>
+    """,
+    unsafe_allow_html=True
 )
-
-st.subheader("Guia rápido de acessos e documentações para a gestão.")
-st.markdown("---")
 
 # ==============================================================================
 # BLOCO 1: OPERAÇÕES & ADMINISTRATIVO (2 COLUNAS)
@@ -47,7 +48,7 @@ col_operacao, col_admin = st.columns(2)
 
 # --- COLUNA 1: OPERAÇÕES & LOGÍSTICA ---
 with col_operacao:
-    st.header("📦 Operações & Logística")
+    st.markdown('<div class="titulo-secao">📦 Operações & Logística</div>', unsafe_allow_html=True)
     
     # 1. Portal 99
     with st.expander("🌐 Portal 99 (Atendimento / Planejamento / Bases)"):
@@ -108,7 +109,7 @@ with col_operacao:
 
 # --- COLUNA 2: ADMINISTRATIVO & ESTRATÉGICO ---
 with col_admin:
-    st.header("💼 Administrativo & Estratégico")
+    st.markdown('<div class="titulo-secao">💼 Administrativo & Estratégico</div>', unsafe_allow_html=True)
     
     # 1. Sistema de Faturas
     with st.expander("🧾 Sistema de Faturas (Financeiro / Bases)"):
@@ -140,7 +141,7 @@ with col_admin:
     # 4. Painel de Indicadores (Servidor Local)
     with st.expander("📊 Painel de Indicadores Operacionais (Gestão)"):
         st.warning("⚠️ **Atenção: Hospedado no Servidor Local**")
-        st.write("**Onde roda:** Rede interna da empresa (Servidor Local)")
+        st.write("**Onde roda:** Rede interna da empresa (Servidor Local `192.168.3.22`).")
         st.write("**Link direto:** [Acessar Painel de Indicadores](http://192.168.3.22:8501)")
         st.write("**Responsável Principal:** Equipe Planejamento")
         st.write("**Suporte Técnico:** Paulo")
@@ -150,8 +151,8 @@ with col_admin:
 # ==============================================================================
 # BLOCO 2: INFRAESTRUTURA & TI (SEÇÃO DEDICADA ABAIXO)
 # ==============================================================================
-st.markdown("---")
-st.header("🛠️ Infraestrutura & TI")
+st.markdown("<br>", unsafe_allow_html=True)
+st.markdown('<div class="titulo-secao">🛠️ Infraestrutura & TI</div>', unsafe_allow_html=True)
 st.caption("Ambientes de hospedagem, repositórios de código e gerenciamento de domínios/e-mails corporativos.")
 
 col_ti_1, col_ti_2 = st.columns(2)
@@ -187,3 +188,15 @@ with col_ti_2:
         st.write("**Suporte Técnico:** Paulo")
         st.info("💡 *Ambiente administrativo do servidor web da aplicação de faturamento.*")
         exibir_credenciais("ANYWHERE_USER", "ANYWHERE_PASS", titulo="🔑 Credenciais Corporativas (TI / Gestão)")
+
+# ==============================================================================
+# RODAPÉ INSTITUCIONAL
+# ==============================================================================
+st.markdown(
+    """
+    <div style="text-align: center; color: #64748B; font-size: 12px; margin-top: 50px; padding-top: 20px; border-top: 1px solid #DCE5E2;">
+        <strong>LOGCARE LOGÍSTICA</strong> — Portal Interno de Sistemas e Processos | Planejamento & TI
+    </div>
+    """,
+    unsafe_allow_html=True
+)
